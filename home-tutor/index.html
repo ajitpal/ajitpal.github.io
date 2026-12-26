@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Tutor: an online classroom for one tutor and one student</title>
+<meta name="description" content="Live one-to-one classes with a shared board and a camera over the student's notebook. Every class is recorded on the student's own laptop.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src https://ajit.somee.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fbfaf5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14171f" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Home Tutor">
+<meta property="og:description" content="An online classroom for one tutor and one student, with a shared board and a camera over the notebook.">
+<meta property="og:url" content="https://ajitpal.github.io/home-tutor/">
+<meta property="og:image" content="https://ajitpal.github.io/home-tutor/img/card.jpg">
+<link rel="canonical" href="https://ajitpal.github.io/home-tutor/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#class">Skip to the class</a>
+
+<header class="hero" id="page">
+  <canvas id="ink" aria-hidden="true"></canvas>
+  <nav aria-label="Main">
+    <span class="name"><img src="icon.svg" alt="" width="34" height="34">Home Tutor</span>
+    <span class="links"><a href="#notebook">Notebook</a><a href="#board">Board</a><a href="#replay">Recordings</a><a href="#safety">Safety</a></span>
+  </nav>
+  <div class="opening">
+    <div class="words">
+      <h1>One tutor, one&nbsp;student, one&nbsp;shared page.</h1>
+      <p>Home Tutor is an online classroom for two. The tutor sees the student’s face and, through a phone propped over the desk, the notebook while it’s being written in.</p>
+      <p><a class="go" href="#class">Look inside a class</a></p>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 520 420" role="img" aria-label="A geometry figure drawn on squared paper: two right triangles that share the point O">
+        <g class="blue"><path pathLength="1" d="M80 40V210"/><path pathLength="1" d="M80 210H440"/><path pathLength="1" d="M440 210V380"/><path pathLength="1" d="M80 40 440 380"/></g>
+        <g class="red"><path pathLength="1" d="M80 188h22v22"/><path pathLength="1" d="M418 210v22h22"/><path pathLength="1" d="M68 120h24M68 130h24"/><path pathLength="1" d="M428 291h24M428 301h24"/></g>
+        <g class="letters"><text x="52" y="44">D</text><text x="48" y="220">A</text><text x="454" y="214">B</text><text x="454" y="392">C</text><text x="262" y="196">O</text></g>
+        <text class="so" x="292" y="92">so OA = OB</text>
+      </svg>
+      <p class="hint">This page is a board too. Write on it.</p>
+      <button type="button" id="wipe" hidden>Wipe it clean</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="class" id="class">
+    <figure class="screen"><img src="img/tutor.webp" width="1920" height="1140" alt="The tutor's screen: a proof on the board in the middle, the student's face and notebook on the right, and a note that the student raised a hand"></figure>
+    <div class="under">
+      <h2>This is the tutor’s screen</h2>
+      <p>The board takes the middle. The student and the notebook stay beside it, so there’s no switching between windows to see whether the working is right. The green marks say that the camera is on, the notebook is connected, the student is still in the class tab, and the class is being recorded.</p>
+      <p class="note">From a sample class in the app. The people and the notebook page are drawings.</p>
+    </div>
+  </section>
+
+  <section class="notebook" id="notebook">
+    <div>
+      <h2>The notebook is in class too</h2>
+      <p>Most of a student’s thinking happens on paper. So the student’s own phone becomes a second camera, looking down at the page.</p>
+      <ol>
+        <li>Scan the code on the laptop, before the class or during it. There’s nothing to install.</li>
+        <li>Prop the phone over the desk. Its microphone stays off and its screen stays awake.</li>
+        <li>If the writing is sideways, tap Turn. It turns on every screen and in the recording.</li>
+      </ol>
+      <p>If the connection drops, the camera comes back by itself. The tutor can enlarge the page, or copy it onto the board and mark it there.</p>
+    </div>
+    <figure class="phone"><img src="img/phone.webp" width="780" height="1560" loading="lazy" alt="The student's phone: a notebook page with the same proof written by hand, a line that says the tutor can see it, and buttons to turn, dim or stop"></figure>
+  </section>
+
+  <section class="board" id="board">
+    <h2>One board, two pens</h2>
+    <p class="lead">Both can draw, write, move things and undo their own steps. The tutor can take the student’s pen away for a while and hand it back.</p>
+    <div class="maths">
+      <label for="typed">Type maths the quick way. Try <kbd>x^2</kbd>, <kbd>sqrt</kbd>, <kbd>angle</kbd>, <kbd>&lt;=</kbd> or <kbd>pi</kbd>.</label>
+      <input id="typed" type="text" value="angle A = 90deg, so x^2 + y^2 = z^2" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <output id="shown" for="typed">∠A = 90°, so x² + y² = z²</output>
+    </div>
+    <ul class="can">
+      <li><b>Draw</b> with a pen, straight lines, arrows and shapes, on graph, ruled or plain paper.</li>
+      <li><b>Point</b> with a laser that fades and leaves no mark.</li>
+      <li><b>Bring in</b> a picture of the question, or the notebook page itself.</li>
+      <li><b>Fill the screen</b> with the board. The controls keep a row of their own and cover nothing.</li>
+    </ul>
+  </section>
+
+  <section class="say">
+    <div>
+      <h2>For the student who won’t interrupt</h2>
+      <p>One tap raises a hand, and it stays up until one of them lowers it. Five short answers are always there, in the words a student in India would use.</p>
+      <dl>
+        <div><dt>Samajh aaya</dt><dd>Got it</dd></div>
+        <div><dt>Phir se batao</dt><dd>Explain it again</dd></div>
+        <div><dt>Ek doubt hai</dt><dd>I have a question</dd></div>
+        <div><dt>Thoda dheere</dt><dd>A little slower</dd></div>
+        <div><dt>Ho gaya</dt><dd>Done</dd></div>
+      </dl>
+    </div>
+    <figure class="screen"><img src="img/student.webp" width="1920" height="1140" loading="lazy" alt="The student's screen: the same board, the tutor's face, the student's own notebook, and the five short answers as buttons"></figure>
+  </section>
+
+  <section class="replay" id="replay">
+    <div class="under">
+      <h2>Every class can be watched again</h2>
+      <p>The board, the tutor, the notebook and the student play back side by side and in step. Tap any of them to make it large.</p>
+      <p>The recording is saved in a folder on the student’s laptop, not on a server. It’s written every few seconds, so a laptop that shuts down in the middle keeps what came before.</p>
+    </div>
+    <figure class="screen"><img src="img/library.webp" width="1920" height="1226" loading="lazy" alt="A recorded class: the board with the finished proof, and the tutor, notebook and student in smaller pictures beside it"></figure>
+  </section>
+
+  <section class="safety" id="safety">
+    <h2>Made with a child on the other side in mind</h2>
+    <div class="rules">
+      <p><b>The student’s camera and microphone are the student’s.</b> The tutor can switch them off, and can ask for them to be on. Only the student can say yes.</p>
+      <p><b>A parent can join.</b> Everyone in the class sees that they have.</p>
+      <p><b>Everyone signs in separately.</b> Tutor, student and parent each have a PIN. Wrong tries are limited, and whoever runs the class can see recent sign-ins and end them all.</p>
+      <p><b>No surprises when it starts.</b> The student’s phone or laptop can show a notification when the tutor opens the class.</p>
+    </div>
+  </section>
+
+  <section class="needs">
+    <h2>What each person needs</h2>
+    <dl>
+      <div><dt>Student</dt><dd>A laptop with Chrome or Edge, which also makes the recording, and a phone with a camera for the notebook.</dd></div>
+      <div><dt>Tutor</dt><dd>A laptop with Chrome or Edge. A phone will do for a class on the move.</dd></div>
+      <div><dt>Parent</dt><dd>Any phone or laptop with Chrome or Edge.</dd></div>
+    </dl>
+    <p>Home Tutor is a private app and is open to invited people only. It’s built with React, ASP.NET Core and LiveKit.</p>
+  </section>
+</main>
+
+<footer>
+  <p><a href="https://ajit.somee.com/">More tools by Ajit</a><a href="https://github.com/ajitpal">GitHub</a></p>
+  <p id="count" hidden></p>
+</footer>
+<script src="site.js" defer></script>
+</body>
+</html>
